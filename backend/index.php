@@ -327,7 +327,9 @@ $topPlayers = getTopPlayers(10);
 
             const timeRange = timeRangeFilter.value;
             const params = new URLSearchParams();
-            params.append('keyword', keyword);
+            if (keyword) {
+                params.append('keyword', keyword);
+            }
             if (timeRange) {
                 params.append('time_range', timeRange);
             }
@@ -374,7 +376,8 @@ $topPlayers = getTopPlayers(10);
 
             noResults.style.display = 'none';
 
-            if (keyword) {
+            const timeRange = timeRangeFilter.value;
+            if (keyword || timeRange) {
                 searchResultInfo.innerHTML = `找到 <span class="result-count">${players.length}</span> 条匹配结果`;
                 searchResultInfo.style.display = 'block';
             } else {
@@ -470,8 +473,11 @@ $topPlayers = getTopPlayers(10);
         }
 
         function handleFilterChange() {
-            if (currentKeyword) {
+            const timeRange = timeRangeFilter.value;
+            if (currentKeyword || timeRange) {
                 performSearch(currentKeyword);
+            } else {
+                resetToOriginal();
             }
         }
 
